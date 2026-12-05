@@ -1,5 +1,6 @@
 {
-  "schema": "lattice.plugin.manifest.v2",
+  "schema": "lattice.plugin.manifest.v3",
+  "kind": "ui-domain",
   "id": "latticenet.wireguard",
   "name": "WireGuard (VPN networks)",
   "type": "system",
@@ -9,19 +10,29 @@
     "network:apply",
     "task:run"
   ],
-  "version": "0.2.0",
+  "version": "0.3.0-alpha.1",
   "publisher": "latticenet",
-  "signature_ed25519": "lxxFQruGrXlPCU3GkznoJ1EQptU4Vq93dHbDlqKAMgNQf14ApL7jyT5TNGK90ecKgrhYLqpEwiGwCq/8paxODg==",
+  "signature_ed25519": "gIDgS8w8+3jVqt97xBojeLC2stO4eFAWesMyM/I8XLfUc+r90xuJiU71QWyXKasm2EvMRygGA0WnnWVt0Em0AA==",
+  "signing_cert": {
+    "key_id": "rel-2026-12",
+    "publisher": "latticenet",
+    "subkey_public_ed25519": "FeP9gMfgu0A7t3ll+TlUXU9A6ELOgEfmant/0rxKStI=",
+    "allowed_scopes": [
+      "plugin:*",
+      "console",
+      "release"
+    ],
+    "not_before": "2026-12-04T22:17:49.444667Z",
+    "expires_at": "2027-06-02T22:17:49.444667Z",
+    "root_signature_ed25519": "iKQdqU6IYlXZoZ6aaPyl7xhMmFL5Hm1EA9BM+gEHQnD/78WdT1ta5w+sCSCpwSqp6OCK8/NBQ0nc7qVnNyulAw=="
+  },
   "bundle": {
     "format": "tar+gzip",
-    "digest_sha256": "818243f9d591d3d781af24030ebc16242f0a600256c01916a23f5e1e5dfa8636"
+    "digest_sha256": "0a892ac4d174d99b62ed369494bf8b4bcc08886a4af1b770e3c9984f9337744b"
   },
   "runtime": {
-    "protocol": "stdio-json-v1",
-    "entrypoints": {
-      "linux/amd64": "bin/linux-amd64/plugin",
-      "linux/arm64": "bin/linux-arm64/plugin"
-    }
+    "protocol": "none",
+    "entrypoints": null
   },
   "ui_runtime": {
     "mode": "sandbox",
@@ -29,9 +40,9 @@
     "bridge_version": "1"
   },
   "compatibility": {
-    "server": "\u003e=0.2.1",
+    "server": "\u003e=0.3.0-alpha.2",
     "dashboard_host": "\u003e=1",
-    "runtime_protocol": "\u003e=1"
+    "runtime_protocol": "none"
   },
   "ui": {
     "nav": [
