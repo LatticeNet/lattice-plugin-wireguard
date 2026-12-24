@@ -22,17 +22,17 @@ export type Scenario = "production" | "rich" | "empty" | "failing";
 export type Wire = "status" | "a138";
 
 const NAMES = [
-  "[Metix]-DMIT-1", "[Metix]-DMIT-2", "[Metix]-DMIT-3", "[Metix]-DMIT-4", "[Metix]-RackNerd-1",
-  "[Metix]-RackNerd-2", "[Metix]-Vultr-TYO", "[Metix]-Vultr-SGP", "[Metix]-AWS-HKG", "[Metix]-AWS-FRA",
-  "[Metix]-VDS-LAX", "[Metix]-VDS-SJC", "[Metix]-GCP-TPE",
-  "[cd]-homeserver", "[cd]-nas", "[cd]-build-1", "[cd]-build-2", "[cd]-lab-1", "[cd]-lab-2",
-  "[cd]-mac-air", "[cd]-pi-zero", "[cd]-Aaitr-HK", "[cd]-Aaitr-SH", "[cd]-NAT-GZ", "[cd]-NAT-BJ",
-  "[cd]-DMIT-LAX", "[cd]-Oracle-OSA", "[cd]-Oracle-SEL", "[cd]-Hetzner-HEL",
-  "[openjobs-vpn]-HK-1", "[openjobs-vpn]-HK-2", "[openjobs-vpn]-SG-1", "[OpenJobs-Data]-SZ", "[OpenJobs-Data]-SH",
+  "[Team-B]-DOOR-1", "[Team-B]-DOOR-2", "[Team-B]-DOOR-3", "[Team-B]-DOOR-4", "[Team-B]-Render-1",
+  "[Team-B]-Render-2", "[Team-B]-Video-TYO", "[Team-B]-Video-SGP", "[Team-B]-API-HKG", "[Team-B]-API-FRA",
+  "[Team-B]-VDS-LAX", "[Team-B]-VDS-SJC", "[Team-B]-GEO-TPE",
+  "[team-a]-homeserver", "[team-a]-nas", "[team-a]-build-1", "[team-a]-build-2", "[team-a]-lab-1", "[team-a]-lab-2",
+  "[team-a]-mac-air", "[team-a]-pi-zero", "[team-a]-Cache-HK", "[team-a]-Cache-SH", "[team-a]-NAT-GZ", "[team-a]-NAT-BJ",
+  "[team-a]-DOOR-LAX", "[team-a]-Ocr-OSA", "[team-a]-Ocr-SEL", "[team-a]-Harvest-HEL",
+  "[workshop-vpn]-HK-1", "[workshop-vpn]-HK-2", "[workshop-vpn]-SG-1", "[Workshop-Data]-SZ", "[Workshop-Data]-SH",
 ];
 
 /** Production has 2 of 34 agents offline. */
-const OFFLINE = new Set(["[cd]-pi-zero", "[Metix]-DMIT-4"]);
+const OFFLINE = new Set(["[team-a]-pi-zero", "[Team-B]-DOOR-4"]);
 
 function key(seed: number): string {
   // Shaped like a base64 WireGuard public key. Public keys are not secret;

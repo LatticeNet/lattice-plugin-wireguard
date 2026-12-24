@@ -18,10 +18,10 @@ const SERVICE = "latticenet.wireguard/networks";
 
 const overview = {
   nodes: [
-    { node_id: "node_cd-build-1", name: "cd-build-1", online: true, last_seen: "2026-09-30T09:59:50Z", configuration: "missing" },
+    { node_id: "node_team-a-build-1", name: "team-a-build-1", online: true, last_seen: "2026-09-30T09:59:50Z", configuration: "missing" },
     {
-      node_id: "node_metix-dmit-1",
-      name: "metix-dmit-1",
+      node_id: "node_team-b-door-1",
+      name: "team-b-door-1",
       address: "10.88.0.2",
       public_key: "k2Lr0x0Gq8Yt3mXh1vS9n4Pw7cE5aB6dF2gH0jK1lM8=",
       listen_port: 51820,

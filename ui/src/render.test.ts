@@ -26,13 +26,13 @@ function node(over: Partial<WireGuardNode> & { node_id: string; name: string }):
 }
 
 const production = [
-  node({ node_id: "node_cd-aaitr-hk", name: "[cd]-Aaitr-HK" }),
-  node({ node_id: "node_metix-dmit-4", name: "[Metix]-DMIT-4", online: false, last_seen: "2026-09-27T16:00:00Z" }),
+  node({ node_id: "node_team-a-cache-hk", name: "[team-a]-Cache-HK" }),
+  node({ node_id: "node_team-b-door-4", name: "[Team-B]-DOOR-4", online: false, last_seen: "2026-09-27T16:00:00Z" }),
 ];
 
 const rich = [
-  node({ node_id: "node_metix-dmit-1", name: "[Metix]-DMIT-1", address: "10.66.0.1", public_key: "HUhu7IVi0000000000000000000000000000001CPcp=", configuration: "ready" }),
-  node({ node_id: "node_cd-oracle-sel", name: "[cd]-Oracle-SEL", address: "10.66.0.28", configuration: "partial" }),
+  node({ node_id: "node_team-b-door-1", name: "[Team-B]-DOOR-1", address: "10.66.0.1", public_key: "HUhu7IVi0000000000000000000000000000001CPcp=", configuration: "ready" }),
+  node({ node_id: "node_team-a-ocr-sel", name: "[team-a]-Ocr-SEL", address: "10.66.0.28", configuration: "partial" }),
 ];
 
 function props(nodes: WireGuardNode[], canPlan = true) {
@@ -57,7 +57,7 @@ describe("the Fleet table, rendered", () => {
     expect(html).toContain("2 nodes · 1 agent online");
     expect(html).toContain("Out of the mesh, and nothing to plan, until the agent reports both");
     // The ids are the names' slugs, so they are not printed a second time.
-    expect(html).not.toMatch(/<small[^>]*>node_cd-aaitr-hk<\/small>/);
+    expect(html).not.toMatch(/<small[^>]*>node_team-a-cache-hk<\/small>/);
   });
 
   it("puts each agent's state and age on one line, offline in words as well as colour", async () => {
@@ -67,7 +67,7 @@ describe("the Fleet table, rendered", () => {
   });
 
   it("says never reported and last seen never for a node the server sends no time for", async () => {
-    const fresh = [node({ node_id: "node_cd-fresh", name: "[cd]-fresh", status: "never_reported", online: false, last_seen: undefined })];
+    const fresh = [node({ node_id: "node_team-a-fresh", name: "[team-a]-fresh", status: "never_reported", online: false, last_seen: undefined })];
     const html = await render(FleetTable, props(fresh));
     expect(html).toContain('title="never reported, last seen never"');
     expect(html).toMatch(/data-tone="neutral"[^>]*>never reported<\/span><span class="wg-agent-age">never seen<\/span>/);
@@ -75,7 +75,7 @@ describe("the Fleet table, rendered", () => {
   });
 
   it("says the same for the zero time a server up to a138 sends, with no status", async () => {
-    const fresh = [node({ node_id: "node_cd-fresh", name: "[cd]-fresh", online: false, last_seen: "0001-01-01T00:00:00Z" })];
+    const fresh = [node({ node_id: "node_team-a-fresh", name: "[team-a]-fresh", online: false, last_seen: "0001-01-01T00:00:00Z" })];
     const html = await render(FleetTable, props(fresh));
     expect(html).toContain('title="never reported, last seen never"');
     expect(html).toMatch(/data-tone="neutral"[^>]*>never reported<\/span><span class="wg-agent-age">never seen<\/span>/);
@@ -122,8 +122,8 @@ describe("the Fleet helpers", () => {
   });
 
   it("prints a node id only when it is not the name's slug", () => {
-    expect(idAddsInformation("[cd]-Aaitr-HK", "node_cd-aaitr-hk")).toBe(false);
-    expect(idAddsInformation("[cd]-homeserver", "node_cd-nas-old")).toBe(true);
-    expect(idAddsInformation("", "node_cd-nas")).toBe(false);
+    expect(idAddsInformation("[team-a]-Cache-HK", "node_team-a-cache-hk")).toBe(false);
+    expect(idAddsInformation("[team-a]-homeserver", "node_team-a-nas-old")).toBe(true);
+    expect(idAddsInformation("", "node_team-a-nas")).toBe(false);
   });
 });
