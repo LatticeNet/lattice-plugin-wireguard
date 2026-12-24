@@ -20,10 +20,10 @@ const SERVICE = "latticenet.wireguard/networks";
 
 const overview = {
   nodes: [
-    { node_id: "node_cd-build-1", name: "cd-build-1", online: true, last_seen: "2026-09-30T09:59:50Z", configuration: "missing" },
+    { node_id: "node_team-a-build-1", name: "team-a-build-1", online: true, last_seen: "2026-09-30T09:59:50Z", configuration: "missing" },
     {
-      node_id: "node_metix-dmit-1",
-      name: "metix-dmit-1",
+      node_id: "node_team-b-door-1",
+      name: "team-b-door-1",
       address: "10.88.0.2",
       public_key: "k2Lr0x0Gq8Yt3mXh1vS9n4Pw7cE5aB6dF2gH0jK1lM8=",
       listen_port: 51820,
@@ -32,8 +32,8 @@ const overview = {
       configuration: "ready",
     },
     {
-      node_id: "node_cd-oracle-sel",
-      name: "cd-oracle-sel",
+      node_id: "node_team-a-ocr-sel",
+      name: "team-a-ocr-sel",
       address: "10.88.0.3",
       public_key: "Pq4Wm8Zt1Yx6Vb3Nc0Lk7Jh2Gf5Ds9Ae4Rt8Yu1Io6=",
       online: true,
@@ -130,8 +130,8 @@ afterEach(() => {
 });
 
 describe.each([
-  { view: "fleet" as const, rows: ["cd-build-1", "metix-dmit-1", "cd-oracle-sel"] },
-  { view: "mesh" as const, rows: ["metix-dmit-1", "cd-oracle-sel"] },
+  { view: "fleet" as const, rows: ["team-a-build-1", "team-b-door-1", "team-a-ocr-sel"] },
+  { view: "mesh" as const, rows: ["team-b-door-1", "team-a-ocr-sel"] },
 ])("the $view panel while the query does not read", ({ view, rows }) => {
   it("dims the rows of the last query that read and takes them out of reach", async () => {
     await open(view);

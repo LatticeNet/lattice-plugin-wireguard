@@ -134,7 +134,7 @@ server the answers are shaped like (`status`, or `a138` for a server that
 sends no status word and the zero time for a node that never reported),
 width (1440, 2423, 375) and theme. Every other key in the harness URL is the
 plugin's page state, sent in init the way the console sends it:
-`?scenario=rich&view=fleet&open=node_metix-dmit-1` opens that node's panel on
+`?scenario=rich&view=fleet&open=node_team-b-door-1` opens that node's panel on
 the Fleet layer, and a reload lands in the same place. `readonly=1` grants the
 read method only, `oldhost=1` plays a console that keeps no page state, and
 `plugin=lens%3Dmesh` passes a document query to the plugin the way an old
